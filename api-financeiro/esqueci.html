@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Recuperar senha</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="recuperar-box">
+
+<h2>Recuperar senha</h2>
+
+<input id="email" placeholder="Digite seu email">
+
+<button onclick="recuperar()">Enviar</button>
+
+</div>
+
+<script>
+async function recuperar(){
+
+let email = document.getElementById("email").value
+
+await fetch(`api/esqueci.php?email=${email}`)
+
+alert("Se o email existir, você poderá redefinir a senha.")
+
+}
+
+<a href="login.html" class="voltar-login">Voltar ao login</a>
+</script>
+
+</body>
+</html>

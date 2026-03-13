@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Criar conta</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Acme&family=Abhaya+Libre:wght@600;800&family=ADLaM+Display&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="login-page">
+
+<div class="login-left">
+
+<h1>CashFlow</h1>
+<p class="subtitle">Personal Finance</p>
+
+</div>
+
+
+<div class="login-right">
+
+<div class="login-box">
+
+<h2>Criar Conta</h2>
+
+<input id="nome" placeholder="Nome">
+
+<input id="email" placeholder="Email">
+
+<div class="senha-box">
+
+<input id="senha" type="password" placeholder="Senha">
+
+<span class="material-icons-outlined icone-olho" onclick="toggleSenha()" id="iconeSenha">
+visibility_off
+</span>
+
+</div>
+
+<button class="btn-login" onclick="cadastrar()">Cadastrar</button>
+
+<p class="texto-login">Já tem conta?</p>
+
+<button class="btn-criar" onclick="window.location='login.html'">
+Entrar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+async function cadastrar(){
+
+let nome = document.getElementById("nome").value
+let email = document.getElementById("email").value
+let senha = document.getElementById("senha").value
+
+await fetch(`api/cadastro.php?nome=${nome}&email=${email}&senha=${senha}`)
+
+window.location="login.html"
+
+}
+
+function toggleSenha(){
+
+let campo = document.getElementById("senha")
+let icone = document.getElementById("iconeSenha")
+
+if(campo.type === "password"){
+campo.type = "text"
+icone.innerText = "visibility"
+}else{
+campo.type = "password"
+icone.innerText = "visibility_off"
+}
+
+}
+
+</script>
+
+</body>
+</html>

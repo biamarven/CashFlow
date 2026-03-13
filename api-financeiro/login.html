@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta charset="UTF-8">
+<title>CashFlow Login</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Acme&family=Abhaya+Libre:wght@600;800&family=ADLaM+Display&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="login-page">
+
+<div class="login-left">
+
+<h1>CashFlow</h1>
+<p class="subtitle">Personal Finance</p>
+
+<p class="descricao">
+CashFlow helps you track your expenses,
+organize your finances, and stay in control
+of your money.
+</p>
+
+</div>
+
+
+<div class="login-right">
+
+<div class="login-box">
+
+<!-- LOGIN -->
+
+<div id="formLogin" class="form-animado form-ativo">
+
+<h2>User Login</h2>
+
+<div class="senha-box">
+<input id="email" placeholder="Email" oninput="limparErro()">
+</div>
+
+<div class="senha-box">
+
+<input id="senha" type="password" placeholder="Password" oninput="limparErro()">
+
+<span class="material-icons-outlined icone-olho" onclick="toggleSenha()" id="iconeSenha">
+visibility_off
+</span>
+
+</div>
+
+<button class="btn-login" onclick="login()">Login</button>
+
+<p id="erro-login" class="erro-login"></p>
+
+<a class="esqueci-senha" href="#" onclick="recuperarSenha()">Forgot password?</a>
+
+<p class="texto-login">Don't have an account?</p>
+
+<button class="btn-criar" onclick="mostrarCadastro()">
+Sign Up
+</button>
+
+</div>
+
+
+<!-- CADASTRO -->
+
+<div id="formCadastro" class="form-animado" style="display:none">
+
+<h2>Create Account</h2>
+
+<div class="senha-box">
+<input id="nomeCadastro" placeholder="Name">
+</div>
+
+<div class="senha-box">
+<input id="emailCadastro" placeholder="Email">
+</div>
+
+<div class="senha-box">
+
+<input id="senhaCadastro" type="password" placeholder="Password">
+
+<span class="material-icons-outlined icone-olho" onclick="toggleSenhaCadastro()" id="iconeSenhaCadastro">
+visibility_off
+</span>
+
+</div>
+
+<button class="btn-login" onclick="cadastrar()">Register</button>
+
+<p id="erro-cadastro" class="erro-login"></p>
+
+<p class="texto-login">Already have an account?</p>
+
+<button class="btn-criar" onclick="mostrarLogin()">
+Login
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+async function login(){
+
+let email = document.getElementById("email").value
+let senha = document.getElementById("senha").value
+
+if(!email || !senha){
+document.getElementById("erro-login").innerText = "Fill email and password"
+return
+}
+
+let res = await fetch(`api/login.php?email=${email}&senha=${senha}`)
+let dados = await res.json()
+
+if(dados.logado){
+
+localStorage.setItem("usuario",dados.id)
+
+window.location="index.html"
+
+}else{
+
+document.getElementById("erro-login").innerText = "Email or password incorrect"
+
+}
+
+}
+
+
+async function cadastrar(){
+
+let nome = document.getElementById("nomeCadastro").value
+let email = document.getElementById("emailCadastro").value
+let senha = document.getElementById("senhaCadastro").value
+
+if(!nome || !email || !senha){
+document.getElementById("erro-cadastro").innerText = "Fill all fields"
+return
+}
+
+await fetch(`api/cadastro.php?nome=${nome}&email=${email}&senha=${senha}`)
+
+alert("Account created successfully!")
+
+mostrarLogin()
+
+}
+
+
+function mostrarCadastro(){
+
+let login = document.getElementById("formLogin")
+let cadastro = document.getElementById("formCadastro")
+
+login.classList.remove("form-ativo")
+
+setTimeout(()=>{
+login.style.display="none"
+cadastro.style.display="block"
+cadastro.classList.add("form-ativo")
+},200)
+
+}
+
+function mostrarLogin(){
+
+let login = document.getElementById("formLogin")
+let cadastro = document.getElementById("formCadastro")
+
+cadastro.classList.remove("form-ativo")
+
+setTimeout(()=>{
+cadastro.style.display="none"
+login.style.display="block"
+login.classList.add("form-ativo")
+},200)
+
+}
+
+
+function limparErro(){
+document.getElementById("erro-login").innerText = ""
+}
+
+
+function toggleSenha(){
+
+let campo = document.getElementById("senha")
+let icone = document.getElementById("iconeSenha")
+
+if(campo.type === "password"){
+campo.type = "text"
+icone.innerText = "visibility"
+}else{
+campo.type = "password"
+icone.innerText = "visibility_off"
+}
+
+}
+
+
+function toggleSenhaCadastro(){
+
+let campo = document.getElementById("senhaCadastro")
+let icone = document.getElementById("iconeSenhaCadastro")
+
+if(campo.type === "password"){
+campo.type = "text"
+icone.innerText = "visibility"
+}else{
+campo.type = "password"
+icone.innerText = "visibility_off"
+}
+
+}
+
+function recuperarSenha(){
+document.getElementById("erro-login").innerText =
+"Password recovery is not available in the demo version."
+}
+
+</script>
+
+</body>
+</html>

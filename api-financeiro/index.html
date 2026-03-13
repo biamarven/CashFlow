@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta charset="UTF-8">
+<title>CashFlow</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="topo">
+
+<h1 class="logo-app">CashFlow</h1>
+
+<div class="usuario-info">
+<span id="nomeUsuario"></span>
+<button class="logout-btn" onclick="logout()">Sair</button>
+</div>
+
+</div>
+
+<div class="card-saldo">
+<h2>Saldo</h2>
+<p id="saldo">R$ 0</p>
+</div>
+
+<button class="btn-nova" onclick="abrirModal()">+ Nova transação</button>
+
+<div class="graficos">
+
+<div class="grafico-box">
+<h3>Entradas vs Saídas</h3>
+<canvas id="grafico"></canvas>
+</div>
+
+<div class="grafico-box">
+<h3>Gastos por categoria</h3>
+<canvas id="graficoCategorias"></canvas>
+</div>
+
+</div>
+
+<div class="card-lista">
+
+<h3>Filtrar por data</h3>
+
+<div class="filtro-data">
+<input type="date" id="filtroData">
+<button onclick="filtrar()">Filtrar</button>
+</div>
+
+<h3>Transações</h3>
+<ul id="lista"></ul>
+
+</div>
+
+</div>
+
+<div id="modal" class="modal">
+
+<div class="modal-conteudo">
+
+<h2>Nova transação</h2>
+
+<input id="tipo" placeholder="entrada ou saida">
+<input id="valor" placeholder="valor">
+<input id="categoria" placeholder="categoria">
+<input id="descricao" placeholder="descricao">
+
+<button onclick="criar()">Adicionar</button>
+<button onclick="fecharModal()">Cancelar</button>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
